@@ -1,0 +1,5 @@
+@font-face{font-family:Display;src:url(node_modules/@fontsource/racing-sans-one/files/racing-sans-one-latin-400-normal.woff2)}
+@font-face{font-family:Label;font-weight:600;src:url(node_modules/@fontsource/noto-sans/files/noto-sans-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{position:relative;overflow:hidden;background:#050608;color:#f3e8cf;font-family:Label;font-weight:600}
+.gold{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(#fff3c9,#f1c75c 42%,#a86a1c 54%,#f7d680 88%)}

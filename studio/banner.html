@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{width:1280px;height:720px}
+#room{position:absolute;inset:0;background:radial-gradient(620px 520px at 23% 50%,#4a2f12,transparent 72%),radial-gradient(760px 420px at 78% 50%,#1b1330,transparent 75%)}
+#beams{position:absolute;left:-405px;top:-340px;width:1400px;height:1400px;mix-blend-mode:screen;opacity:.5;-webkit-mask:radial-gradient(#000 20%,transparent 68%)}
+canvas{position:absolute;inset:0}
+#card{position:absolute;left:62px;top:45px;width:525px;height:700px;transform:scale(.9);transform-origin:0 0;border-radius:27px;overflow:hidden;box-shadow:0 0 0 1px #000,0 30px 80px #000}
+#card>*{position:absolute;inset:0;width:525px;height:700px}
+.g{background:url(../assets/logo.jpg) 0 0/525px 700px;filter:contrast(2.6) brightness(.62) blur(1.5px);mix-blend-mode:screen}
+#sheen,#corona{mix-blend-mode:screen}
+#txt{position:absolute;left:606px;width:634px;top:232px;text-align:center}
+h1{font:400 102px/1 Display;white-space:nowrap;filter:drop-shadow(0 6px 14px #000)}
+h1 span{padding:0 14px 8px 4px}
+.studio{display:flex;align-items:center;gap:26px;margin-top:26px;font-size:34px;letter-spacing:.62em;color:#f3e8cf}
+.studio b{font-weight:600;margin-right:-.62em}
+.studio i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#d9a441)}.studio i:last-child{transform:scaleX(-1);margin-left:.62em}
+.url{margin-top:30px;font-size:25px;letter-spacing:.08em;color:#d9b468}
+#flare{position:absolute;top:381px;left:0;width:1280px;height:5px;mix-blend-mode:screen}
+.bar{position:absolute;left:0;right:0;height:26px;background:#000}
+</style>
+<div id="room"></div><div id="beams"></div><canvas id="e1" width="1280" height="720"></canvas>
+<div id="card"><img src="../assets/logo.jpg"><div class="g"></div><div class="g"></div><div class="g"></div><div class="g"></div><div id="corona"></div><div id="sheen"></div></div>
+<div id="txt"><h1><span class="gold">The 90’s Trio</span></h1><div class="studio"><i></i><b>STUDIO</b><i></i></div><div class="url">www.90strio.com</div></div>
+<div id="flare"></div><canvas id="e2" width="1280" height="720"></canvas><div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+<script>
+// Every movement is a function of t (0 to 1), so the last frame runs into the first.
+const $=s=>document.querySelector(s),T=Math.PI*2;let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const mk=n=>Array.from({length:n},()=>({x:r()*1280,y:r(),k:1+Math.floor(r()*2),p:r(),a:8+r()*26,z:.7+r()*1.6,c:['#ffcf5a','#f0922b','#ffb35a','#b27cff'][Math.floor(r()*r()*4)]}));
+const back=mk(64),front=mk(12),k=525/864,bands=[[0,240],[240,432],[432,620],[620,864]];
+document.querySelectorAll('.g').forEach((g,i)=>{const[a,b]=bands[i].map(v=>v*k),f=8;
+ g.style.maskImage=`linear-gradient(90deg,${i?`transparent ${a-f}px,#000 ${a+f}px`:'#000 0'},${i<3?`#000 ${b-f}px,transparent ${b+f}px`:'#000 100%'}),linear-gradient(#000 480px,transparent 500px)`;g.style.maskComposite='intersect'});
+const bump=(t,c,up,dn)=>{const d=((t-c+1.5)%1)-.5,w=d<0?up:dn;return Math.exp(-(d*d)/(w*w))};
+function embers(c,ps,t){const x=c.getContext('2d');x.clearRect(0,0,1280,720);for(const p of ps){const v=(p.y+p.k*t)%1;
+ x.globalAlpha=Math.sin(Math.PI*v)*(.55+.45*Math.sin(T*(3*t+p.p)));x.fillStyle=x.shadowColor=p.c;x.shadowBlur=9;x.beginPath();x.arc(p.x+Math.sin(T*(t*p.k+p.p))*p.a,745-v*770,p.z,0,T);x.fill()}}
+window.render=t=>{embers($('#e1'),back,t);embers($('#e2'),front,t);
+ $('#beams').style.background=`repeating-conic-gradient(from 8deg,transparent 0 9deg,#b9772a55 15deg,transparent 21deg 31deg,#e0a54a33 36deg,transparent 45deg)`;
+ document.querySelectorAll('.g').forEach((g,i)=>g.style.opacity=.06+.94*bump(t,.1+i*.17,.025,.1));
+ const e=bump(t,.44,.06,.14);$('#corona').style.background=`radial-gradient(circle at ${518*k}px ${360*k}px,transparent 27px,#a24dff 30px,transparent ${46+22*e}px)`;$('#corona').style.opacity=.12+.5*e;
+ const s=(t-.7)/.24,on=s>0&&s<1;$('#sheen').style.background=`linear-gradient(112deg,transparent ${s*170-50}%,#fff5 ${s*170-35}%,transparent ${s*170-20}%)`;$('#sheen').style.opacity=on?1:0;
+ const u=(t-.74)/.24;$('h1 span').style.backgroundImage=(u>0&&u<1?`linear-gradient(105deg,transparent ${u*150-35}%,#fff ${u*150-22}%,transparent ${u*150-9}%),`:'')+'linear-gradient(#fff3c9,#f1c75c 42%,#a86a1c 54%,#f7d680 88%)';
+ const w=on?Math.sin(Math.PI*s):0;$('#flare').style.background=`radial-gradient(340px 3px at ${560+s*720}px 50%,#ffe9b8,#d98a2a88 40%,transparent)`;$('#flare').style.opacity=w};
+render(0)
+</script>

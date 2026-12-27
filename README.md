@@ -2,7 +2,7 @@
   <a href="https://www.90strio.com/en/">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-still.webp">
-      <img src="assets/banner.webp" width="100%" alt="The 90's Trio: the official logo, four glowing-eyed figures in gold, green, violet and pale gold lightning before temple spires, above the 90 Studio Burmaricomic emblem">
+      <img src="assets/banner.webp" width="100%" alt="The 90's Trio Studio, www.90strio.com. The official logo: four glowing-eyed figures in gold, green, violet and pale gold lightning before temple spires, above the 90 Studio emblem">
     </picture>
   </a>
 </p>
@@ -10,37 +10,39 @@
 <h1 align="center">The 90's Trio Studio</h1>
 
 <p align="center">
-  An AI-made animated fantasy about were-tigers.<br>
-  <span lang="my">သမန်းကျားများအကြောင်း AI ဖြင့် ဖန်တီးထားသော ကာတွန်း စိတ်ကူးယဉ်ဇာတ်လမ်း</span>
+  <a href="https://www.90strio.com/en/"><b>Official site</b></a> &nbsp;·&nbsp;
+  <a href="https://www.90strio.com/"><b><span lang="my">မြန်မာ</span></b></a> &nbsp;·&nbsp;
+  <a href="https://www.90strio.com/en/characters/"><b>Characters</b></a> &nbsp;·&nbsp;
+  <a href="https://www.90strio.com/en/world/"><b>World</b></a> &nbsp;·&nbsp;
+  <a href="https://www.90strio.com/en/about/"><b>About</b></a>
+</p>
+
+<h2 align="center">Characters</h2>
+
+<p align="center">
+  <a href="https://www.90strio.com/en/characters/thaman/"><img src="assets/thaman.webp" width="23%" alt="Thaman, a clawed silhouette in gold lightning"></a>
+  <a href="https://www.90strio.com/en/characters/mogyo/"><img src="assets/mogyo.webp" width="23%" alt="Mogyo, a masked silhouette in green lightning"></a>
+  <a href="https://www.90strio.com/en/characters/rahu/"><img src="assets/rahu.webp" width="23%" alt="Rahu, a silhouette with a violet trident beneath an eclipse"></a>
+  <a href="https://www.90strio.com/en/characters/thuriya/"><img src="assets/thuriya.webp" width="23%" alt="Thuriya, a crowned silhouette with a blazing golden spear"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.90strio.com/en/"><b>Visit 90strio.com</b></a> ·
-  <a href="https://www.90strio.com/"><span lang="my">မြန်မာ</span></a>
+  <i>“In the eclipse, I am the shadow. In the shadow, I guard the balance.”</i><br>
+  <b>Rahu</b>
 </p>
 
-## Characters
+<h2 align="center">The studio</h2>
 
-From left to right in the logo:
+<p align="center">
+  <a href="https://www.90strio.com/en/"><img src="assets/logo.jpg" width="300" alt="The official 90's Trio character logo"></a>
+</p>
 
-| Name | Burmese | Look for |
-|---|---|---|
-| [**Thaman**](https://www.90strio.com/en/characters/thaman/) | သမန်း | A gold tiger mask and clawed gauntlets |
-| [**Mogyo**](https://www.90strio.com/en/characters/mogyo/) | မိုးကြိုး | Glowing green eyes and green lightning |
-| [**Rahu**](https://www.90strio.com/en/characters/rahu/) | ရာဟု | An eclipse and a violet trident |
-| [**Thuriya**](https://www.90strio.com/en/characters/thuriya/) | သူရိယ | A crown and a circle of light |
+<p align="center">
+  The official GitHub of 90's Trio, in collaboration with <a href="https://github.com/johnathanMT"><b>@johnathanMT</b></a>.
+</p>
 
-> In the eclipse, I am the shadow. In the shadow, I guard the balance.
->
-> **Rahu**
-
-## Explore
-
-- [The world](https://www.90strio.com/en/world/): the world of 90's Trio, with a glossary of Burmese terms
-- [About](https://www.90strio.com/en/about/): the friends behind 90's Trio, and were-tiger legends from Myanmar and around the world
-
-## Collaboration
-
-[**@the90sTrio**](https://github.com/the90sTrio) is the official GitHub account of 90's Trio, in collaboration with [**@johnathanMT**](https://github.com/johnathanMT).
+<p align="center">
+  <a href="https://github.com/the90sTrio/the90sTrio/actions/workflows/studio.yml"><img src="https://github.com/the90sTrio/the90sTrio/actions/workflows/studio.yml/badge.svg?branch=main" alt="Status of the studio pipeline"></a>
+</p>
 
 <p align="center"><sub>© 2026 The 90's Trio Studio</sub></p>
